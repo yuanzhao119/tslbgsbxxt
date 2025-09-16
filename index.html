@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐山市路北区工伤报销流程系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0a539b;
+            --secondary-blue: #3a7dbb;
+            --light-blue: #e6f2ff;
+            --accent-red: #d32f2f;
+            --gov-gray: #f5f5f5;
+            --text-dark: #333333;
+            --text-light: #555555;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            background-color: white;
+            border-radius: 50%;
+            padding: 8px;
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+        }
+        
+        .logo i {
+            color: var(--primary-blue);
+            font-size: 36px;
+        }
+        
+        .header-content h1 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .header-content h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        
+        .banner {
+            background: linear-gradient(to right, #0d4d8c, #1b6ec2);
+            color: white;
+            padding: 15px 30px;
+            text-align: center;
+            font-size: 1.1rem;
+            margin: 10px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .procedure-section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 25px 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .section-header i {
+            font-size: 22px;
+            margin-right: 10px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+        
+        .section-tag {
+            background: #ffffff33;
+            padding: 3px 10px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .panel-content {
+            padding: 25px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--light-blue);
+            padding-bottom: 10px;
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .docs-list {
+            padding: 15px 0;
+        }
+        
+        .docs-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .docs-list li:before {
+            content: "•";
+            position: absolute;
+            left: 15px;
+            top: 8px;
+            font-size: 1.5rem;
+            color: var(--secondary-blue);
+        }
+        
+        .warning-box {
+            background: #fef6f6;
+            border-left: 4px solid var(--accent-red);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .warning-box h3 {
+            color: var(--accent-red);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .warning-box h3 i {
+            margin-right: 8px;
+        }
+        
+        .warning-box ul {
+            padding-left: 20px;
+        }
+        
+        .flow-container {
+            background: var(--gov-gray);
+            padding: 25px;
+            border-radius: 6px;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .flow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            position: relative;
+            padding-top: 40px;
+        }
+        
+        .flow-steps:before {
+            content: "";
+            position: absolute;
+            top: 75px;
+            left: 5%;
+            width: 85%;
+            height: 4px;
+            background: var(--secondary-blue);
+            z-index: 1;
+        }
+        
+        .flow-step {
+            width: 18%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 40px;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary-blue);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        
+        .step-content {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .step-content strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-blue);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        @media (max-width: 768px) {
+            .flow-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .flow-steps:before {
+                display: none;
+            }
+            
+            .flow-step {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 30px;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin: 0 auto 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-notes-medical"></i>
+        </div>
+        <div class="header-content">
+            <h1>唐山市路北区市政设施服务所</h1>
+            <h2>工伤报销业务办理指南</h2>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="banner">
+            <i class="fas fa-info-circle"></i> 本指南适用于唐山市路北区市政设施服务所工伤报销业务，经办人员请按要求准备材料并按时办理
+        </div>
+        
+        <!-- 工伤医疗费用报销 -->
+        <section class="procedure-section">
+            <div class="section-header">
+                <div>
+                    <i class="fas fa-stethoscope"></i>
+                    <span class="section-title">工伤医疗费用报销</span>
+                </div>
+                <span class="section-tag">线上/线下办理</span>
+            </div>
+            <div class="panel-content">
+                <h3 class="subtitle">
+                    <i class="fas fa-file-medical"></i> 所需材料清单
+                </h3>
+                <ul class="docs-list">
+                    <li>工伤认定决定书（超1个月需加受理决定书）</li>
+                    <li>医疗诊断证明或职业病诊断证明书（盖章）</li>
+                    <li>门急诊病历原件（需每天对应门诊票据）</li>
+                    <li>住院病历（加盖医院红章）及相关检查报告</li>
+                    <li>门诊/住院费用汇总明细（医院红章）</li>
+                    <li>门急诊/住院票据原件（电子小票需打印）</li>
+                    <li>工伤职工身份证原件复印件</li>
+                    <li>单位开户行信息（加盖单位公章）</li>
+                </ul>
+                
+                <h3 class="subtitle">
+                    <i class="fas fa-calendar-check"></i> 特殊治疗申请流程
+                </h3>
+                <div class="flow-container">
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>提前申请</strong>
+                                需特殊治疗项目前一周提交申请
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>填写表格</strong>
+                                完整填写8-2表格（信息、盖章）
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>医院意见</strong>
+                                工伤治疗意见医院填写完整并盖章
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <strong>系统提交</strong>
+                                单位在网报系统提交继续治疗申请
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <strong>社保审批</strong>
+                                社保审批完成后进行治疗
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> 重要注意事项</h3>
+                    <ul>
+                        <li>后续治疗必须在<strong>工伤定点医院</strong>才能报销</li>
+                        <li>以下情况<strong>必须提前一周申请</strong>：核磁共振、高压氧舱、心血管造影、干细胞移植、单价超500元治疗项目</li>
+                        <li>康复治疗需先经劳动能力鉴定委员会确定康复周期</li>
+                        <li>医疗费过万需<strong>线下办理（每月1-20日）</strong>，提交7-1(2份)/8-2/8-4表格</li>
+                        <li>医疗费用需符合河北省工伤保险"三目录"规定</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 工伤保险伤残待遇申报 -->
+        <section class="procedure-section">
+            <div class="section-header">
+                <div>
+                    <i class="fas fa-wheelchair"></i>
+                    <span class="section-title">工伤保险伤残待遇申报</span>
+                </div>
+                <span class="section-tag">线上申请</span>
+            </div>
+            <div class="panel-content">
+                <h3 class="subtitle">
+                    <i class="fas fa-file-contract"></i> 所需材料清单
+                </h3>
+                <ul class="docs-list">
+                    <li>工伤认定决定书原件</li>
+                    <li>工伤职工劳动能力鉴定结论书</li>
+                    <li>工伤职工身份证复印件</li>
+                    <li>河北省社会保障卡（开通金融账户）复印件</li>
+                    <li>伤残鉴定费收据原件（勾选鉴定费）</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-circle"></i> 办理须知</h3>
+                    <p>结算方式需选择：银行发放，单位需提供准确的开户信息。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 工伤职工一次性医疗补助金 -->
+        <section class="procedure-section">
+            <div class="section-header">
+                <div>
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span class="section-title">一次性医疗补助金申请</span>
+                </div>
+                <span class="section-tag">线上申请</span>
+            </div>
+            <div class="panel-content">
+                <h3 class="subtitle">
+                    <i class="fas fa-file-invoice"></i> 所需材料清单
+                </h3>
+                <ul class="docs-list">
+                    <li>工伤认定决定书</li>
+                    <li>劳动能力鉴定结论书（时间在解除时间前）</li>
+                    <li>解除劳动合同通知书原件</li>
+                    <li>一次性就业补助金协议原件和银行票据</li>
+                    <li>工伤职工离职申请书</li>
+                    <li>劳动合同原件</li>
+                    <li>身份证和社会保障卡（开通金融账户）</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> 重要条件限制</h3>
+                    <ul>
+                        <li>解除合同必须由<strong>劳动者本人提出离职</strong>（体现在解除原因中）</li>
+                        <li><strong>解除当月必须缴纳工伤保险</strong>才可享受此项待遇</li>
+                        <li>达到退休年龄或办理退休手续者不可申请</li>
+                        <li>保险减少原因必须写明"劳动者提出"</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 工伤保险工亡待遇申报 -->
+        <section class="procedure-section">
+            <div class="section-header">
+                <div>
+                    <i class="fas fa-heart"></i>
+                    <span class="section-title">工亡待遇申报</span>
+                </div>
+                <span class="section-tag">线上申请</span>
+            </div>
+            <div class="panel-content">
+                <h3 class="subtitle">
+                    <i class="fas fa-file-medical-alt"></i> 所需材料清单
+                </h3>
+                <ul class="docs-list">
+                    <li>工伤认定决定书</li>
+                    <li>工亡职工医学死亡证明</li>
+                    <li>工亡职工身份证</li>
+                    <li>工亡职工本人社保卡或公证后的指定银行卡</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- 供养亲属抚恤金待遇 -->
+        <section class="procedure-section">
+            <div class="section-header">
+                <div>
+                    <i class="fas fa-users"></i>
+                    <span class="section-title">供养亲属抚恤金待遇申请</span>
+                </div>
+                <span class="section-tag">线上申请</span>
+            </div>
+            <div class="panel-content">
+                <h3 class="subtitle">
+                    <i class="fas fa-user-friends"></i> 所需材料清单
+                </h3>
+                <ul class="docs-list">
+                    <li>领取人居民身份证、社保卡</li>
+                    <li>户口本（工亡职工页与领取人页复印在同一张纸上）</li>
+                    <li>7-2申请表两份（加盖公章和法人章）</li>
+                    <li>待遇领取人近期一寸免冠照片两张</li>
+                    <li>亲属关系证明（户口本与原始档案材料）</li>
+                    <li>孤寡老人/孤儿需提供民政部门资料</li>
+                    <li>供养亲属无收入证明（由社区/大队出具）</li>
+                    <li>无收入来源承诺书（唯一收入来源承诺）</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-circle"></i> 通用注意事项</h3>
+                    <ul>
+                        <li><strong>所有表格填写不得涂改</strong>，个人编号无需填写</li>
+                        <li>植入材料进口产品只<strong>报销70%</strong>费用</li>
+                        <li>门诊、住院费用医保结算不能报销</li>
+                        <li>电子票据打印需确保清晰可识别</li>
+                        <li>所有材料需在指定时间（每月1-20日）提交</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>唐山市路北区社会保险事业管理局工伤科 | 业务咨询电话：0315-XXXXXXX</p>
+            <p>© 2023 唐山市路北区市政设施服务所 | 版本号: V1.2</p>
+        </footer>
+    </div>
+</body>
+</html>
